@@ -1,0 +1,124 @@
+2025-10-27 11:26:45 [INFO] [auth] Register attempt for user: rachita
+2025-10-27 11:26:45 [INFO] [auth] User registered successfully: rachita
+2025-10-27 11:27:16 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:27:16 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 11:27:25 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:27:25 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 11:27:25 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:27:25 [WARNING] [auth] Failed login for user rachita@google.com: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNyIsInVzZXJuYW1' for key 'User_Logins.token'")
+[SQL: INSERT INTO `User_Logins` (user_id, token, expiration_date) VALUES (%(user_id)s, %(token)s, %(expiration_date)s)]
+[parameters: {'user_id': 17, 'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNyIsInVzZXJuYW1lIjoicmFjaGl0YSIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzYxNTYyNjQ1fQ.S4UBoRz21uxl485uzAWlNoFOr86y4-GWjA54U4YxVhg', 'expiration_date': datetime.datetime(2025, 10, 27, 10, 57, 25, 234919)}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-10-27 11:27:27 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:27:27 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 11:27:29 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:27:29 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 11:27:32 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:27:32 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 11:28:20 [INFO] [auth] Logout attempt for token: eyJhbGciOi...
+2025-10-27 11:28:20 [INFO] [user] Logout initiated for token prefix=eyJhbGciOi
+2025-10-27 11:28:20 [DEBUG] [user_repository] Fetching active login record for token prefix=eyJhbGciOi...
+2025-10-27 11:28:20 [DEBUG] [user_repository] Decoded payload for token prefix=eyJhbGciOi => {'user_id': '17', 'username': 'rachita', 'role': 'user', 'exp': 1761562652}
+2025-10-27 11:28:20 [DEBUG] [user_repository] Active login record found for user_id=17
+2025-10-27 11:28:20 [DEBUG] [user] Token validated for user_id=17
+2025-10-27 11:28:20 [DEBUG] [user] Found 5 active sessions for user_id=17
+2025-10-27 11:28:20 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 11:28:20 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 11:28:20 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 11:28:20 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 11:28:20 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 11:28:20 [INFO] [user] Successfully suspended 5/5 sessions for user_id=17
+2025-10-27 11:28:20 [INFO] [auth] Logout successful
+2025-10-27 11:30:35 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:30:35 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 11:30:56 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 11:30:56 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 11:33:03 [INFO] [auth] Google login requested
+2025-10-27 11:33:03 [DEBUG] [auth] Redirect URL: <starlette.responses.RedirectResponse object at 0x7d9b19fb7a50>
+2025-10-27 11:33:11 [INFO] [auth] Google callback handled for code: 4/0Ab32j92...
+2025-10-27 12:19:48 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 12:19:48 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 12:23:14 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 12:23:14 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 12:23:31 [INFO] [auth] Logout attempt by user: rachita
+2025-10-27 12:23:31 [ERROR] [auth] Logout failed: unhashable type: 'slice'
+2025-10-27 12:26:53 [INFO] [auth] Logout attempt by user: rachita
+2025-10-27 12:26:53 [INFO] [user] Logout initiated for user_id=17, username=rachita
+2025-10-27 12:26:53 [DEBUG] [user] Found 4 active sessions for user_id=17
+2025-10-27 12:26:53 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [DEBUG] [user] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [DEBUG] [user] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [DEBUG] [user] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [DEBUG] [user] Suspended token prefix=eyJhbGciOi for user_id=17
+2025-10-27 12:26:53 [INFO] [user] ✅ Successfully logged out 4/4 sessions for user_id=17
+2025-10-27 12:26:53 [INFO] [auth] Logout successful
+2025-10-27 14:15:36 [INFO] [auth] Google login requested
+2025-10-27 14:15:36 [DEBUG] [auth] Redirect URL: <starlette.responses.RedirectResponse object at 0x718d3c7fd0d0>
+2025-10-27 14:16:08 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 14:16:09 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 14:16:12 [INFO] [auth] Login attempt for user: rachita@google.com
+2025-10-27 14:16:12 [INFO] [auth] User rachita@google.com logged in successfully
+2025-10-27 14:17:09 [WARNING] [security] User 'rachita' tried to access admin area
+2025-10-27 16:27:34 [INFO] [auth] Register attempt for user: admin
+2025-10-27 16:27:34 [INFO] [auth] User registered successfully: admin
+2025-10-27 16:27:56 [INFO] [auth] Login attempt for user: admin@tudip.com
+2025-10-27 16:27:56 [INFO] [auth] User admin@tudip.com logged in successfully
+2025-10-27 16:28:12 [INFO] [security] User 'admin' authenticated successfully
+2025-10-27 16:28:12 [INFO] [auth] Profile accessed by admin
+2025-10-27 16:28:18 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 16:28:18 [INFO] [auth] Admin dashboard accessed by admin
+2025-10-27 16:29:04 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 16:56:29 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 16:56:29 [INFO] [auth] Adding movie by the user: admin
+2025-10-27 16:58:23 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 16:59:04 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 16:59:04 [INFO] [auth] Adding movie by the user: 19
+2025-10-27 17:02:19 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 17:02:19 [INFO] [auth] Adding movie by the user: 19
+2025-10-27 17:02:35 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 17:02:35 [INFO] [auth] Adding movie by the user: 19
+2025-10-27 17:16:51 [INFO] [security] User 'rachita' authenticated successfully
+2025-10-27 17:16:51 [INFO] [auth] Movie database is acessing by the user : rachita
+2025-10-27 17:17:56 [INFO] [security] User 'rachita' authenticated successfully
+2025-10-27 17:17:56 [INFO] [auth] Movie database is acessing by the user : rachita
+2025-10-27 17:20:25 [INFO] [security] User 'rachita' authenticated successfully
+2025-10-27 17:20:25 [INFO] [auth] Movie database is acessing by the user : rachita
+2025-10-27 17:21:10 [INFO] [security] User 'admin' authenticated successfully
+2025-10-27 17:21:10 [INFO] [auth] Movie database is acessing by the user : admin
+2025-10-27 17:21:47 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-27 17:21:47 [INFO] [auth] Adding movie by the user: admin
+2025-10-27 17:21:52 [INFO] [security] User 'admin' authenticated successfully
+2025-10-27 17:21:52 [INFO] [auth] Movie database is acessing by the user : admin
+2025-10-27 17:23:02 [INFO] [security] User 'admin' authenticated successfully
+2025-10-27 17:23:02 [INFO] [auth] Movie database is acessing by the user : admin
+2025-10-27 18:49:08 [INFO] [security] User 'rachita' authenticated successfully
+2025-10-27 18:49:08 [INFO] [auth] Review is being given by the user : rachita
+2025-10-27 18:57:49 [INFO] [security] User 'rachita' authenticated successfully
+2025-10-27 18:57:49 [INFO] [auth] Review is being given by the user : rachita
+2025-10-28 12:18:38 [INFO] [auth] Login attempt for user: admin@tudip.com
+2025-10-28 12:18:38 [INFO] [auth] User admin@tudip.com logged in successfully
+2025-10-28 12:19:01 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:19:01 [INFO] [auth] 1 is being deleted by the user : admin
+2025-10-28 12:21:30 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:21:30 [INFO] [auth] 1 is being deleted by the user : admin
+2025-10-28 12:34:06 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:34:06 [INFO] [auth] 1 is being deleted by the user : admin
+2025-10-28 12:35:26 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:35:26 [INFO] [auth] 1 is being deleted by the user : admin
+2025-10-28 12:40:36 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:40:36 [INFO] [auth] 1 is being deleted by the user : admin
+2025-10-28 12:43:08 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:43:08 [INFO] [auth] Adding movie by the user: admin
+2025-10-28 12:43:35 [INFO] [security] User 'admin' authenticated successfully
+2025-10-28 12:43:35 [INFO] [auth] Review is being given by the user : admin
+2025-10-28 12:44:04 [INFO] [security] User 'admin' authenticated successfully
+2025-10-28 12:44:04 [INFO] [auth] Review is being given by the user : admin
+2025-10-28 12:44:37 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:44:37 [INFO] [auth] 1 is being deleted by the user : admin
+2025-10-28 12:44:45 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:44:45 [INFO] [auth] 2 is being deleted by the user : admin
+2025-10-28 12:46:01 [INFO] [security] Admin 'admin' authorized successfully
+2025-10-28 12:46:01 [INFO] [auth] 3 is being deleted by the user : admin

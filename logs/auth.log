@@ -1,0 +1,1090 @@
+2025-10-29 17:21:12 [INFO] [logger] ▶️ register_user() called
+2025-10-29 17:21:12 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7351e84a0190>, 'user': createUser(username='new', email='new@', password='Satya@1234')}
+2025-10-29 17:21:12 [INFO] [logger] ✅ register_user() completed in 0.053s
+2025-10-29 17:21:12 [DEBUG] [logger] Return Value: {'id': 27, 'username': 'new', 'email': 'new@', 'role': 'user', 'created_at': datetime.datetime(2025, 10, 29, 17, 21, 12)}
+2025-10-29 17:22:00 [INFO] [logger] ▶️ user_verification() called
+2025-10-29 17:22:00 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7351e8603f50>, 'user': LoginUser(email='new@', password='Satya@1234')}
+2025-10-29 17:22:00 [INFO] [logger] ✅ user_verification() completed in 0.038s
+2025-10-29 17:22:00 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNyIsInVzZXJuYW1lIjoibmV3Iiwicm9sZSI6InVzZXIiLCJleHAiOjE3NjE3NTY3MjB9.IRDZH9vDILwjuEk9KQedScFmk02ZwWxyXabQnu5Ojn0', 'token_type': 'bearer'}
+2025-10-29 17:22:55 [INFO] [logger] ▶️ async admin_dashboard() called
+2025-10-29 17:22:55 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7351e7bc0890>}
+2025-10-29 17:22:55 [ERROR] [logger] ❌ async admin_dashboard() failed after 0.000s: 403: Admin access required
+2025-10-29 17:22:55 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 171, in wrapper
+    raise HTTPException(status_code=403, detail="Admin access required")
+fastapi.exceptions.HTTPException: 403: Admin access required
+
+2025-10-29 18:06:11 [INFO] [logger] ▶️ user_verification() called
+2025-10-29 18:06:11 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x76a7e7d8e950>, 'user': LoginUser(email='admin@tudip.com', password='Satya@1234')}
+2025-10-29 18:06:11 [INFO] [logger] ✅ user_verification() completed in 0.067s
+2025-10-29 18:06:11 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOSIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NjE3NTkzNzF9.ibeP7AwZzIu3sm4YHWw-ezQqp99LSIoOfaBmR4ZJBnU', 'token_type': 'bearer'}
+2025-10-29 18:06:30 [INFO] [logger] ▶️ async admin_dashboard() called
+2025-10-29 18:06:30 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x76a7e7384f50>}
+2025-10-29 18:06:30 [INFO] [logger] ✅ async admin_dashboard() completed in 0.000s
+2025-10-29 18:06:30 [DEBUG] [logger] Return Value: {'admin': 'admin', 'role': 'admin'}
+2025-10-29 18:06:35 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:06:35 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x76a7e7c4c3d0>, 'id': 1, 'update_data': UserUpdate(role='admin', status='active'), 'request': <starlette.requests.Request object at 0x76a7e7386950>}
+2025-10-29 18:06:35 [ERROR] [logger] ❌ async update_user() failed after 0.000s: module 'app.models.user' has no attribute 'Users'
+2025-10-29 18:06:35 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 173, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 241, in update_user
+    updated_user = service.modify_Users(id, update_data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 210, in modify_Users
+    user = self.repo.db.query(models.Users).filter(models.Users.id == id).first()
+                              ^^^^^^^^^^^^
+AttributeError: module 'app.models.user' has no attribute 'Users'
+
+2025-10-29 18:07:03 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:07:03 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x75aad56efe90>, 'id': 1, 'update_data': UserUpdate(role='admin', status='active'), 'request': <starlette.requests.Request object at 0x75aad56bb010>}
+2025-10-29 18:07:03 [INFO] [logger] ✅ async update_user() completed in 0.040s
+2025-10-29 18:07:03 [DEBUG] [logger] Return Value: {'message': 'User updated successfully', 'user': <app.models.user.User object at 0x75aad5871c10>}
+2025-10-29 18:15:36 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:15:36 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x77f814ed0510>, 'id': 2, 'update_data': UserUpdate(role='admin', status='active'), 'request': <starlette.requests.Request object at 0x77f8150ab950>}
+2025-10-29 18:15:36 [ERROR] [logger] ❌ async update_user() failed after 0.000s: UserService.modify_Users() missing 1 required positional argument: 'admin_user'
+2025-10-29 18:15:36 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 173, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 241, in update_user
+    updated_user = service.modify_Users(id, update_data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: UserService.modify_Users() missing 1 required positional argument: 'admin_user'
+
+2025-10-29 18:17:28 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:17:28 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7d9b59244150>, 'id': 2, 'update_data': UserUpdate(role='admin', status='active'), 'request': <starlette.requests.Request object at 0x7d9b593f7210>}
+2025-10-29 18:17:28 [ERROR] [logger] ❌ async update_user() failed after 0.000s: 'UserRepository' object has no attribute 'query'
+2025-10-29 18:17:28 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 173, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 242, in update_user
+    updated_user = service.modify_Users(id, update_data, admin_user)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 210, in modify_Users
+    user = self.repo.query(models.User).filter(models.User.id == id).first()
+           ^^^^^^^^^^^^^^^
+AttributeError: 'UserRepository' object has no attribute 'query'
+
+2025-10-29 18:18:03 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:18:03 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x77fb01abfe50>, 'id': 2, 'update_data': UserUpdate(role='admin', status='active'), 'request': <starlette.requests.Request object at 0x77fb01aa7050>}
+2025-10-29 18:18:03 [ERROR] [logger] ❌ async update_user() failed after 0.045s: 'UserRepository' object has no attribute 'commit'
+2025-10-29 18:18:03 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 173, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 242, in update_user
+    updated_user = service.modify_Users(id, update_data, admin_user)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 231, in modify_Users
+    self.repo.commit()
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'UserRepository' object has no attribute 'commit'
+
+2025-10-29 18:18:27 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:18:27 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7567068fbf10>, 'id': 2, 'update_data': UserUpdate(role='admin', status='active'), 'request': <starlette.requests.Request object at 0x7567068e31d0>}
+2025-10-29 18:18:27 [ERROR] [logger] ❌ async update_user() failed after 0.051s: 'UserRepository' object has no attribute 'add'
+2025-10-29 18:18:27 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 173, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 242, in update_user
+    updated_user = service.modify_Users(id, update_data, admin_user)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 240, in modify_Users
+    self.repo.add(activity_log)
+    ^^^^^^^^^^^^^
+AttributeError: 'UserRepository' object has no attribute 'add'
+
+2025-10-29 18:21:37 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:21:37 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7746ea2f3a50>, 'id': 2, 'update_data': UserUpdate(role='admin', status='active'), 'request': <starlette.requests.Request object at 0x7746ea2dedd0>}
+2025-10-29 18:21:37 [ERROR] [logger] ❌ async update_user() failed after 0.034s: 400: No changes detected
+2025-10-29 18:21:37 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 173, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 242, in update_user
+    updated_user = service.modify_Users(id, update_data, admin_user)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 228, in modify_Users
+    raise HTTPException(status_code=400, detail="No changes detected")
+fastapi.exceptions.HTTPException: 400: No changes detected
+
+2025-10-29 18:22:21 [INFO] [logger] ▶️ async update_user() called
+2025-10-29 18:22:21 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7746ea1d3d10>, 'id': 2, 'update_data': UserUpdate(role='user', status='active'), 'request': <starlette.requests.Request object at 0x7746e980c550>}
+2025-10-29 18:22:21 [INFO] [logger] ✅ async update_user() completed in 0.019s
+2025-10-29 18:22:21 [DEBUG] [logger] Return Value: {'message': 'User updated successfully', 'user': <app.models.user.User object at 0x7746ea1d3410>}
+2025-10-30 11:37:52 [INFO] [logger] ▶️ register_user() called
+2025-10-30 11:37:52 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x793031074bd0>, 'user': createUser(username='new', email='new@gmail.com', password='Satya@1234')}
+2025-10-30 11:37:52 [ERROR] [logger] ❌ register_user() failed after 0.003s: When initializing mapper Mapper[User(User)], expression 'Movies' failed to locate a name ('Movies'). If this is a class name, consider adding this relationship() to the <class 'app.models.user.User'> class after both dependent classes have been defined.
+2025-10-30 11:37:52 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 516, in _resolve_name
+    rval = d[token]
+           ~^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/_collections.py", line 345, in __missing__
+    self[key] = val = self.creator(key)
+                      ^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 484, in _access_cls
+    return self.fallback[key]
+           ~~~~~~~~~~~~~^^^^^
+KeyError: 'Movies'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 57, in sync_wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 46, in register_user
+    result = service.create_user(user)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 116, in create_user
+    existing_user = self.repo.get_user_by_email(user.email)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/user_repository.py", line 14, in get_user_by_email
+    return self.db.query(models.User).filter(models.User.email == email).first()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 276, in __init__
+    self._set_entities(entities)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 288, in _set_entities
+    self._raw_columns = [
+                        ^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 289, in <listcomp>
+    coercions.expect(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/sql/coercions.py", line 388, in expect
+    insp._post_inspect
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 1338, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2724, in _post_inspect
+    self._check_configure()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2401, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 4218, in _configure_registries
+    _do_configure_registries(registries, cascade)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 4259, in _do_configure_registries
+    mapper._post_configure_properties()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2418, in _post_configure_properties
+    prop.init()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/interfaces.py", line 595, in init
+    self.do_init()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/relationships.py", line 1655, in do_init
+    self._setup_entity()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/relationships.py", line 1865, in _setup_entity
+    self._clsregistry_resolve_name(argument)(),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 520, in _resolve_name
+    self._raise_for_name(name, err)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 501, in _raise_for_name
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[User(User)], expression 'Movies' failed to locate a name ('Movies'). If this is a class name, consider adding this relationship() to the <class 'app.models.user.User'> class after both dependent classes have been defined.
+
+2025-10-30 11:49:15 [INFO] [logger] ▶️ register_user() called
+2025-10-30 11:49:15 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x74aef06abdd0>, 'user': createUser(username='new', email='new@gmail.com', password='Satya@1234')}
+2025-10-30 11:49:15 [ERROR] [logger] ❌ register_user() failed after 0.077s: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'new' for key 'User.username'")
+[SQL: INSERT INTO `User` (username, email, password, `role`) VALUES (%(username)s, %(email)s, %(password)s, %(role)s)]
+[parameters: {'username': 'new', 'email': 'new@gmail.com', 'password': '$pbkdf2-sha256$29000$zdmb0xrjXOsdY6z1/r.XMg$O5zVplx68cFkw1bgtwySUrh3p5kA15ZhQ1pEDm/KHp4', 'role': 'user'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-10-30 11:49:15 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.IntegrityError: (1062, "Duplicate entry 'new' for key 'User.username'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 57, in sync_wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 46, in register_user
+    result = service.create_user(user)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 132, in create_user
+    new_user = self.repo.create_user(user.username, user.email, role, hashed_pw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/user_repository.py", line 24, in create_user
+    self.db.commit()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+sqlalchemy.exc.IntegrityError: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'new' for key 'User.username'")
+[SQL: INSERT INTO `User` (username, email, password, `role`) VALUES (%(username)s, %(email)s, %(password)s, %(role)s)]
+[parameters: {'username': 'new', 'email': 'new@gmail.com', 'password': '$pbkdf2-sha256$29000$zdmb0xrjXOsdY6z1/r.XMg$O5zVplx68cFkw1bgtwySUrh3p5kA15ZhQ1pEDm/KHp4', 'role': 'user'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+2025-10-30 12:01:58 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 12:01:58 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x74ee74274a50>, 'user': LoginUser(email='admin@tudip.com', password='Satya@1234')}
+2025-10-30 12:01:58 [INFO] [logger] ✅ user_verification() completed in 0.047s
+2025-10-30 12:01:58 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOSIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NjE4MjM5MTh9.FlTbBidBi-BZL6OOj5qvbZFauXgoOCyMPTvoqLlCtGc', 'token_type': 'bearer'}
+2025-10-30 12:09:30 [INFO] [logger] ▶️ async admin_dashboard() called
+2025-10-30 12:09:30 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7b8e92af9e50>}
+2025-10-30 12:09:30 [INFO] [logger] ✅ async admin_dashboard() completed in 0.000s
+2025-10-30 12:09:30 [DEBUG] [logger] Return Value: {'admin': 'admin', 'role': 'admin'}
+2025-10-30 12:17:32 [INFO] [logger] ▶️ async admin_dashboard() called
+2025-10-30 12:17:32 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7080bdc08850>}
+2025-10-30 12:17:32 [INFO] [logger] ✅ async admin_dashboard() completed in 0.000s
+2025-10-30 12:17:32 [DEBUG] [logger] Return Value: {'admin': 'admin', 'role': 'admin'}
+2025-10-30 12:17:48 [INFO] [logger] ▶️ async delete_user() called
+2025-10-30 12:17:48 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7080bdbbc090>, 'user_out': UserOUT(id=2), 'request': <starlette.requests.Request object at 0x7080bdaa53d0>}
+2025-10-30 12:17:48 [INFO] [logger] ✅ async delete_user() completed in 0.039s
+2025-10-30 12:17:48 [DEBUG] [logger] Return Value: {'message': "user '2' suspended successfully", 'id': 2}
+2025-10-30 12:37:16 [INFO] [logger] ▶️ async delete_user() called
+2025-10-30 12:37:16 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7294d8e69190>, 'user_out': UserOUT(id=2), 'request': <starlette.requests.Request object at 0x7294d8ef7350>}
+2025-10-30 12:37:16 [INFO] [logger] ✅ async delete_user() completed in 0.027s
+2025-10-30 12:37:16 [DEBUG] [logger] Return Value: {'message': "user '2' suspended successfully", 'id': 2}
+2025-10-30 12:37:22 [INFO] [logger] ▶️ async admin_dashboard() called
+2025-10-30 12:37:22 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7294d8408450>}
+2025-10-30 12:37:22 [INFO] [logger] ✅ async admin_dashboard() completed in 0.000s
+2025-10-30 12:37:22 [DEBUG] [logger] Return Value: {'admin': 'admin', 'role': 'admin'}
+2025-10-30 13:01:59 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 13:01:59 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x76ca22826950>, 'user': LoginUser(email='new@', password='Satya@1234')}
+2025-10-30 13:01:59 [INFO] [logger] ✅ user_verification() completed in 0.067s
+2025-10-30 13:01:59 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNyIsInVzZXJuYW1lIjoibmV3Iiwicm9sZSI6InVzZXIiLCJleHAiOjE3NjE4Mjc1MTl9.e-Lwzxr0v7cOk5cMic1XTnY8FCa3GyQyEpvZ_IFzrMQ', 'token_type': 'bearer'}
+2025-10-30 13:02:03 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 13:02:03 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x76ca226fd610>, 'user': LoginUser(email='new@', password='Satya@1234')}
+2025-10-30 13:02:03 [INFO] [logger] ✅ user_verification() completed in 0.017s
+2025-10-30 13:02:03 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNyIsInVzZXJuYW1lIjoibmV3Iiwicm9sZSI6InVzZXIiLCJleHAiOjE3NjE4Mjc1MjN9.ZVOVbMi0IPq6SwSuiYoEPOUbPzzHWqHnbB6T3H-KE1A', 'token_type': 'bearer'}
+2025-10-30 13:02:19 [INFO] [logger] ▶️ logout_users() called
+2025-10-30 13:02:19 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x76ca226e1490>, 'request': <starlette.requests.Request object at 0x76ca21def750>}
+2025-10-30 13:02:19 [INFO] [user] Logout initiated for user_id=27, username=new
+2025-10-30 13:02:19 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=27
+2025-10-30 13:02:19 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=27
+2025-10-30 13:02:19 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=27
+2025-10-30 13:02:19 [INFO] [user_repository] Suspended 3/3 sessions for user_id=27
+2025-10-30 13:02:19 [INFO] [logger] ✅ logout_users() completed in 0.034s
+2025-10-30 13:02:19 [DEBUG] [logger] Return Value: {'message': 'All 3 active sessions for user new (ID=27) have been logged out successfully.'}
+2025-10-30 15:29:41 [INFO] [logger] ▶️ register_user() called
+2025-10-30 15:29:41 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc41aa2990>, 'user': createUser(username='chari', email='ch', password='Satya@1234')}
+2025-10-30 15:29:41 [INFO] [logger] ✅ register_user() completed in 0.073s
+2025-10-30 15:29:41 [DEBUG] [logger] Return Value: {'id': 29, 'username': 'chari', 'email': 'ch', 'role': 'user', 'created_at': datetime.datetime(2025, 10, 30, 15, 29, 41)}
+2025-10-30 15:30:02 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 15:30:02 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc41b3d4d0>, 'user': LoginUser(email='ch', password='Satya@1234')}
+2025-10-30 15:30:02 [INFO] [logger] ✅ user_verification() completed in 0.027s
+2025-10-30 15:30:02 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyOSIsInVzZXJuYW1lIjoiY2hhcmkiLCJyb2xlIjoidXNlciIsImV4cCI6MTc2MTgzNjQwMn0.rJFQBnuiqGyIyZyiIxepoLJftt_GZoIMjE5mB2pFgiw', 'token_type': 'bearer'}
+2025-10-30 15:30:22 [INFO] [logger] ▶️ logout_users() called
+2025-10-30 15:30:22 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc41167cd0>, 'request': <starlette.requests.Request object at 0x7fcc4118cb90>}
+2025-10-30 15:30:22 [INFO] [user] Logout initiated for user_id=29, username=chari
+2025-10-30 15:30:22 [INFO] [user_repository] Suspended token prefix=eyJhbGciOi for user_id=29
+2025-10-30 15:30:22 [INFO] [user_repository] Suspended 1/1 sessions for user_id=29
+2025-10-30 15:30:22 [INFO] [logger] ✅ logout_users() completed in 0.030s
+2025-10-30 15:30:22 [DEBUG] [logger] Return Value: {'message': 'All 1 active sessions for user chari (ID=29) have been logged out successfully.'}
+2025-10-30 15:30:27 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 15:30:27 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc4118d810>, 'user': LoginUser(email='ch', password='Satya@1234')}
+2025-10-30 15:30:27 [INFO] [logger] ✅ user_verification() completed in 0.025s
+2025-10-30 15:30:27 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyOSIsInVzZXJuYW1lIjoiY2hhcmkiLCJyb2xlIjoidXNlciIsImV4cCI6MTc2MTgzNjQyN30.lzPIKn59A_PNBgckL-4j6e5xKNSrCrm1FRvsj9uMuY4', 'token_type': 'bearer'}
+2025-10-30 15:30:48 [INFO] [logger] ▶️ async profile() called
+2025-10-30 15:30:48 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7fcc4119f650>}
+2025-10-30 15:30:48 [INFO] [logger] ✅ async profile() completed in 0.000s
+2025-10-30 15:30:48 [DEBUG] [logger] Return Value: {'message': 'Welcome chari', 'role': 'user'}
+2025-10-30 15:30:49 [INFO] [logger] ▶️ async profile() called
+2025-10-30 15:30:49 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7fcc4119ff10>}
+2025-10-30 15:30:49 [INFO] [logger] ✅ async profile() completed in 0.021s
+2025-10-30 15:30:49 [DEBUG] [logger] Return Value: {'message': 'Welcome chari', 'role': 'user'}
+2025-10-30 15:31:03 [INFO] [logger] ▶️ async get_movie() called
+2025-10-30 15:31:03 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc4118d110>, 'request': <starlette.requests.Request object at 0x7fcc41191450>}
+2025-10-30 15:31:03 [INFO] [logger] ✅ async get_movie() completed in 0.005s
+2025-10-30 15:31:03 [DEBUG] [logger] Return Value: [{'id': 4, 'title': 'review of this movie will be deleted', 'description': 'string', 'genre': 'string', 'language': 'string', 'director': 'string', 'created_by': 19}]
+2025-10-30 15:31:31 [INFO] [logger] ▶️ async post_review() called
+2025-10-30 15:31:31 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc41167810>, 'review': ReviewIN(movie_id=4, rating=10.0, comment='string'), 'request': <starlette.requests.Request object at 0x7fcc411b0890>}
+2025-10-30 15:31:31 [INFO] [logger] ✅ async post_review() completed in 0.019s
+2025-10-30 15:31:31 [DEBUG] [logger] Return Value: <app.models.user.Reviews object at 0x7fcc411b19d0>
+2025-10-30 15:34:07 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 15:34:07 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc411c6950>, 'user': LoginUser(email='admin@tudip.com', password='Satya@1234')}
+2025-10-30 15:34:07 [INFO] [logger] ✅ user_verification() completed in 0.051s
+2025-10-30 15:34:07 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOSIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NjE4MzY2NDd9.xDKjfWLipVWAaP0oVuAmXk12GwKlt5HCnuueNkAhi-8', 'token_type': 'bearer'}
+2025-10-30 15:36:15 [INFO] [logger] ▶️ async admin_dashboard() called
+2025-10-30 15:36:15 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7fcc411db190>}
+2025-10-30 15:36:15 [INFO] [logger] ✅ async admin_dashboard() completed in 0.000s
+2025-10-30 15:36:15 [DEBUG] [logger] Return Value: {'admin': 'admin', 'role': 'admin'}
+2025-10-30 15:37:36 [INFO] [logger] ▶️ async add_movie() called
+2025-10-30 15:37:36 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc41a7e090>, 'movie': MovieIN(title='Yashveer ki shaadi', description='bachpan ka pyar #rajasthani', genre='Thirller', language='Bhojpuri', director='adarsh'), 'request': <starlette.requests.Request object at 0x7fcc411dd150>}
+2025-10-30 15:37:36 [INFO] [logger] ✅ async add_movie() completed in 0.010s
+2025-10-30 15:37:36 [DEBUG] [logger] Return Value: None
+2025-10-30 15:38:00 [INFO] [logger] ▶️ async delete_movie() called
+2025-10-30 15:38:00 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc41b14c50>, 'movie_out': MovieOUT(id=5), 'request': <starlette.requests.Request object at 0x7fcc411dfd50>}
+2025-10-30 15:38:00 [INFO] [logger] ✅ async delete_movie() completed in 0.024s
+2025-10-30 15:38:00 [DEBUG] [logger] Return Value: {'message': "Movie '5' deleted successfully", 'id': 5}
+2025-10-30 15:38:07 [INFO] [logger] ▶️ async add_movie() called
+2025-10-30 15:38:07 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc411dc190>, 'movie': MovieIN(title='Yashveer ki shaadi', description='bachpan ka pyar #rajasthani', genre='Thirller', language='Bhojpuri', director='adarsh'), 'request': <starlette.requests.Request object at 0x7fcc411da190>}
+2025-10-30 15:38:07 [INFO] [logger] ✅ async add_movie() completed in 0.007s
+2025-10-30 15:38:07 [DEBUG] [logger] Return Value: None
+2025-10-30 15:38:21 [INFO] [logger] ▶️ async delete_user() called
+2025-10-30 15:38:21 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7fcc411ddf90>, 'id': 3, 'request': <starlette.requests.Request object at 0x7fcc4114d010>}
+2025-10-30 15:38:21 [ERROR] [logger] ❌ async delete_user() failed after 0.000s: 'UserRepository' object has no attribute 'suspend_user'
+2025-10-30 15:38:21 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 173, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/admin.py", line 57, in delete_user
+    return user_del.soft_delete_user(id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 89, in soft_delete_user
+    deleted_user = self.repo.suspend_user(id)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'UserRepository' object has no attribute 'suspend_user'
+
+2025-10-30 15:43:04 [INFO] [logger] ▶️ async delete_user() called
+2025-10-30 15:43:04 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e165f4fdd0>, 'id': 3, 'request': <starlette.requests.Request object at 0x79e165ffa310>}
+2025-10-30 15:43:04 [WARNING] [user_repository] No active sessions found for user_id=3
+2025-10-30 15:43:04 [INFO] [user_repository] User ID 3 suspended successfully
+2025-10-30 15:43:04 [INFO] [logger] ✅ async delete_user() completed in 0.061s
+2025-10-30 15:43:04 [DEBUG] [logger] Return Value: {'message': "User '3' suspended successfully", 'id': 3}
+2025-10-30 15:43:19 [INFO] [logger] ▶️ async delete_user() called
+2025-10-30 15:43:19 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e165efbb10>, 'id': 3, 'request': <starlette.requests.Request object at 0x79e165510710>}
+2025-10-30 15:43:19 [WARNING] [user_repository] No active sessions found for user_id=3
+2025-10-30 15:43:19 [INFO] [user_repository] User ID 3 suspended successfully
+2025-10-30 15:43:19 [INFO] [logger] ✅ async delete_user() completed in 0.006s
+2025-10-30 15:43:19 [DEBUG] [logger] Return Value: {'message': "User '3' suspended successfully", 'id': 3}
+2025-10-30 15:43:20 [INFO] [logger] ▶️ async delete_user() called
+2025-10-30 15:43:20 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e165efbb10>, 'id': 3, 'request': <starlette.requests.Request object at 0x79e165510910>}
+2025-10-30 15:43:20 [WARNING] [user_repository] No active sessions found for user_id=3
+2025-10-30 15:43:20 [INFO] [user_repository] User ID 3 suspended successfully
+2025-10-30 15:43:20 [INFO] [logger] ✅ async delete_user() completed in 0.007s
+2025-10-30 15:43:20 [DEBUG] [logger] Return Value: {'message': "User '3' suspended successfully", 'id': 3}
+2025-10-30 15:44:20 [INFO] [logger] ▶️ async register_user() called
+2025-10-30 15:44:20 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e165f6e410>, 'user': createUserByAdmin(username='satya', email='satya', password='Satya@1234', role='admin'), 'request': <starlette.requests.Request object at 0x79e165511390>}
+2025-10-30 15:44:20 [INFO] [admin] User registered successfully: satya
+2025-10-30 15:44:20 [INFO] [logger] ✅ async register_user() completed in 0.027s
+2025-10-30 15:44:20 [DEBUG] [logger] Return Value: {'id': 30, 'username': 'satya', 'email': 'satya', 'role': 'admin', 'created_at': datetime.datetime(2025, 10, 30, 15, 44, 20)}
+2025-10-30 15:44:34 [INFO] [logger] ▶️ async get_all_users() called
+2025-10-30 15:44:34 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e1670d37d0>, 'role': None, 'status': None, 'search': None, 'sort': 'created_at,desc', 'page': 1, 'size': 10, 'request': <starlette.requests.Request object at 0x79e16551cd50>}
+2025-10-30 15:44:34 [INFO] [logger] ✅ async get_all_users() completed in 0.009s
+2025-10-30 15:44:34 [DEBUG] [logger] Return Value: {'total': 24, 'page': 1, 'size': 10, 'users': [UserResponse(username='satya', status='active', role='admin', email='satya'), UserResponse(username='chari', status='active', role='user', email='ch'), UserResponse(username='new', status='active', role='user', email='new@'), UserResponse(username='gaurav', status='suspended', role='user', email='gaurav'), UserResponse(username='suraj', status='active', role='user', email='suraj'), UserResponse(username='adarsh10', status='suspended', role='user', email='adarsh@gmail.com'), UserResponse(username='please soft delete', status='suspended', role='user', email='string1234'), UserResponse(username='admin', status='active', role='admin', email='admin@tudip.com'), UserResponse(username='Satyajit Paul', status='active', role='user', email='satyajit.paul@tudip.com'), UserResponse(username='rachita', status='active', role='user', email='rachita@google.com')]}
+2025-10-30 15:44:52 [INFO] [logger] ▶️ async get_user_by_id() called
+2025-10-30 15:44:52 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e16551f8d0>, 'id': 30, 'request': <starlette.requests.Request object at 0x79e165535150>}
+2025-10-30 15:44:52 [INFO] [logger] ✅ async get_user_by_id() completed in 0.002s
+2025-10-30 15:44:52 [DEBUG] [logger] Return Value: <app.models.user.User object at 0x79e16553c810>
+2025-10-30 15:45:23 [INFO] [logger] ▶️ async update_user() called
+2025-10-30 15:45:23 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e165510690>, 'id': 30, 'update_data': UserUpdate(role='user', status='active'), 'request': <starlette.requests.Request object at 0x79e165536fd0>}
+2025-10-30 15:45:23 [INFO] [logger] ✅ async update_user() completed in 0.022s
+2025-10-30 15:45:23 [DEBUG] [logger] Return Value: {'message': 'User updated successfully', 'user': <app.models.user.User object at 0x79e16553e7d0>}
+2025-10-30 15:46:11 [INFO] [logger] ▶️ async post_review() called
+2025-10-30 15:46:11 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e165efbdd0>, 'review': ReviewIN(movie_id=5, rating=10.0, comment='string'), 'request': <starlette.requests.Request object at 0x79e16553e0d0>}
+2025-10-30 15:46:11 [ERROR] [logger] ❌ async post_review() failed after 0.004s: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO `Reviews` (movie_id, user_id, rating, comment) VALUES (%(movie_id)s, %(user_id)s, %(rating)s, %(comment)s)]
+[parameters: {'movie_id': 5, 'user_id': '19', 'rating': 10.0, 'comment': 'string'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-10-30 15:46:11 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 159, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/user.py", line 55, in post_review
+    give_review = review_service.add_review(review, review_by=user["user_id"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/review.py", line 13, in add_review
+    new_review = self.repo.add_review(
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/review_repository.py", line 19, in add_review
+    self.db.commit()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+sqlalchemy.exc.IntegrityError: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO `Reviews` (movie_id, user_id, rating, comment) VALUES (%(movie_id)s, %(user_id)s, %(rating)s, %(comment)s)]
+[parameters: {'movie_id': 5, 'user_id': '19', 'rating': 10.0, 'comment': 'string'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+2025-10-30 15:46:18 [INFO] [logger] ▶️ async post_review() called
+2025-10-30 15:46:18 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e1655492d0>, 'review': ReviewIN(movie_id=5, rating=5.0, comment='string'), 'request': <starlette.requests.Request object at 0x79e165242690>}
+2025-10-30 15:46:18 [ERROR] [logger] ❌ async post_review() failed after 0.004s: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO `Reviews` (movie_id, user_id, rating, comment) VALUES (%(movie_id)s, %(user_id)s, %(rating)s, %(comment)s)]
+[parameters: {'movie_id': 5, 'user_id': '19', 'rating': 5.0, 'comment': 'string'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-10-30 15:46:18 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 159, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/user.py", line 55, in post_review
+    give_review = review_service.add_review(review, review_by=user["user_id"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/review.py", line 13, in add_review
+    new_review = self.repo.add_review(
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/review_repository.py", line 19, in add_review
+    self.db.commit()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+sqlalchemy.exc.IntegrityError: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO `Reviews` (movie_id, user_id, rating, comment) VALUES (%(movie_id)s, %(user_id)s, %(rating)s, %(comment)s)]
+[parameters: {'movie_id': 5, 'user_id': '19', 'rating': 5.0, 'comment': 'string'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+2025-10-30 15:46:31 [INFO] [logger] ▶️ async post_review() called
+2025-10-30 15:46:31 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e16553e090>, 'review': ReviewIN(movie_id=5, rating=5.0, comment='goog'), 'request': <starlette.requests.Request object at 0x79e165243590>}
+2025-10-30 15:46:31 [ERROR] [logger] ❌ async post_review() failed after 0.004s: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO `Reviews` (movie_id, user_id, rating, comment) VALUES (%(movie_id)s, %(user_id)s, %(rating)s, %(comment)s)]
+[parameters: {'movie_id': 5, 'user_id': '19', 'rating': 5.0, 'comment': 'goog'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-10-30 15:46:31 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 159, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/user.py", line 55, in post_review
+    give_review = review_service.add_review(review, review_by=user["user_id"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/review.py", line 13, in add_review
+    new_review = self.repo.add_review(
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/review_repository.py", line 19, in add_review
+    self.db.commit()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+sqlalchemy.exc.IntegrityError: (pymysql.err.IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`project`.`Reviews`, CONSTRAINT `fk_movieId` FOREIGN KEY (`movie_id`) REFERENCES `Movies` (`id`) ON DELETE CASCADE)')
+[SQL: INSERT INTO `Reviews` (movie_id, user_id, rating, comment) VALUES (%(movie_id)s, %(user_id)s, %(rating)s, %(comment)s)]
+[parameters: {'movie_id': 5, 'user_id': '19', 'rating': 5.0, 'comment': 'goog'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+2025-10-30 15:47:32 [INFO] [logger] ▶️ async post_review() called
+2025-10-30 15:47:32 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x79e165242ed0>, 'review': ReviewIN(movie_id=6, rating=5.0, comment='goog'), 'request': <starlette.requests.Request object at 0x79e16553e810>}
+2025-10-30 15:47:32 [INFO] [logger] ✅ async post_review() completed in 0.048s
+2025-10-30 15:47:32 [DEBUG] [logger] Return Value: <app.models.user.Reviews object at 0x79e165243990>
+2025-10-30 16:57:03 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 16:57:03 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7c87682487d0>, 'user': LoginUser(email='admin@tudip.com', password='Satya@1234')}
+2025-10-30 16:57:03 [INFO] [logger] ✅ user_verification() completed in 0.067s
+2025-10-30 16:57:03 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOSIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NjE4NDE2MjN9.8AUbIENEQIygFK72-n0AqrROcgPxzF5JbH9tNvmNhxk', 'token_type': 'bearer'}
+2025-10-30 16:58:38 [INFO] [logger] ▶️ async admin_dashboard() called
+2025-10-30 16:58:38 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7c8767826ad0>}
+2025-10-30 16:58:38 [INFO] [logger] ✅ async admin_dashboard() completed in 0.000s
+2025-10-30 16:58:38 [DEBUG] [logger] Return Value: {'admin': 'admin', 'role': 'admin'}
+2025-10-30 18:19:23 [INFO] [logger] ▶️ register_user() called
+2025-10-30 18:19:23 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7dfd56684550>, 'user': createUser(username='data', email='data', password='Satya@1234')}
+2025-10-30 18:19:23 [ERROR] [logger] ❌ register_user() failed after 0.002s: When initializing mapper Mapper[User(User)], expression 'Movies' failed to locate a name ('Movies'). If this is a class name, consider adding this relationship() to the <class 'app.models.user.User'> class after both dependent classes have been defined.
+2025-10-30 18:19:23 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 516, in _resolve_name
+    rval = d[token]
+           ~^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/_collections.py", line 345, in __missing__
+    self[key] = val = self.creator(key)
+                      ^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 484, in _access_cls
+    return self.fallback[key]
+           ~~~~~~~~~~~~~^^^^^
+KeyError: 'Movies'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 57, in sync_wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 18, in register_user
+    result = service.create_user(user)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 57, in create_user
+    existing_user = self.repo.get_user_by_email(user.email)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/user_repository.py", line 15, in get_user_by_email
+    return self.db.query(models.User).filter(models.User.email == email).first()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 276, in __init__
+    self._set_entities(entities)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 288, in _set_entities
+    self._raw_columns = [
+                        ^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 289, in <listcomp>
+    coercions.expect(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/sql/coercions.py", line 388, in expect
+    insp._post_inspect
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 1338, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2724, in _post_inspect
+    self._check_configure()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2401, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 4218, in _configure_registries
+    _do_configure_registries(registries, cascade)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 4259, in _do_configure_registries
+    mapper._post_configure_properties()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2418, in _post_configure_properties
+    prop.init()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/interfaces.py", line 595, in init
+    self.do_init()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/relationships.py", line 1655, in do_init
+    self._setup_entity()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/relationships.py", line 1865, in _setup_entity
+    self._clsregistry_resolve_name(argument)(),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 520, in _resolve_name
+    self._raise_for_name(name, err)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 501, in _raise_for_name
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[User(User)], expression 'Movies' failed to locate a name ('Movies'). If this is a class name, consider adding this relationship() to the <class 'app.models.user.User'> class after both dependent classes have been defined.
+
+2025-10-30 18:21:08 [INFO] [logger] ▶️ register_user() called
+2025-10-30 18:21:08 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7c780377fdd0>, 'user': createUser(username='data', email='data', password='Satya@1234')}
+2025-10-30 18:21:08 [ERROR] [logger] ❌ register_user() failed after 0.003s: When initializing mapper Mapper[User(User)], expression 'Reviews' failed to locate a name ('Reviews'). If this is a class name, consider adding this relationship() to the <class 'app.models.user.User'> class after both dependent classes have been defined.
+2025-10-30 18:21:08 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 516, in _resolve_name
+    rval = d[token]
+           ~^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/_collections.py", line 345, in __missing__
+    self[key] = val = self.creator(key)
+                      ^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 484, in _access_cls
+    return self.fallback[key]
+           ~~~~~~~~~~~~~^^^^^
+KeyError: 'Reviews'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 57, in sync_wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/auth.py", line 18, in register_user
+    result = service.create_user(user)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/user.py", line 57, in create_user
+    existing_user = self.repo.get_user_by_email(user.email)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/user_repository.py", line 15, in get_user_by_email
+    return self.db.query(models.User).filter(models.User.email == email).first()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 276, in __init__
+    self._set_entities(entities)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 288, in _set_entities
+    self._raw_columns = [
+                        ^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 289, in <listcomp>
+    coercions.expect(
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/sql/coercions.py", line 388, in expect
+    insp._post_inspect
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 1338, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2724, in _post_inspect
+    self._check_configure()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2401, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 4218, in _configure_registries
+    _do_configure_registries(registries, cascade)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 4259, in _do_configure_registries
+    mapper._post_configure_properties()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 2418, in _post_configure_properties
+    prop.init()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/interfaces.py", line 595, in init
+    self.do_init()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/relationships.py", line 1655, in do_init
+    self._setup_entity()
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/relationships.py", line 1865, in _setup_entity
+    self._clsregistry_resolve_name(argument)(),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 520, in _resolve_name
+    self._raise_for_name(name, err)
+  File "/home/lt-515/Desktop/CapstoneProject/projectvenv/lib/python3.11/site-packages/sqlalchemy/orm/clsregistry.py", line 501, in _raise_for_name
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[User(User)], expression 'Reviews' failed to locate a name ('Reviews'). If this is a class name, consider adding this relationship() to the <class 'app.models.user.User'> class after both dependent classes have been defined.
+
+2025-10-30 18:21:50 [INFO] [logger] ▶️ register_user() called
+2025-10-30 18:21:50 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7612530b3dd0>, 'user': createUser(username='data', email='data', password='Satya@1234')}
+2025-10-30 18:21:50 [INFO] [logger] ✅ register_user() completed in 0.047s
+2025-10-30 18:21:50 [DEBUG] [logger] Return Value: {'id': 31, 'username': 'data', 'email': 'data', 'role': 'user', 'created_at': datetime.datetime(2025, 10, 30, 18, 21, 50)}
+2025-10-30 18:22:28 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 18:22:28 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x761252f89b50>, 'user': LoginUser(email='data', password='Satya@1234')}
+2025-10-30 18:22:28 [INFO] [logger] ✅ user_verification() completed in 0.059s
+2025-10-30 18:22:28 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMSIsInVzZXJuYW1lIjoiZGF0YSIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzYxODQ2NzQ4fQ.J0W_7oP29nUiLYXkL3SyqOZp3EIdeW1yJjC4K8p0hWk', 'token_type': 'bearer'}
+2025-10-30 18:22:48 [INFO] [logger] ▶️ async profile() called
+2025-10-30 18:22:48 [DEBUG] [logger] Arguments: args=(), kwargs={'request': <starlette.requests.Request object at 0x7612525cefd0>}
+2025-10-30 18:22:48 [INFO] [logger] ✅ async profile() completed in 0.000s
+2025-10-30 18:22:48 [DEBUG] [logger] Return Value: {'message': 'Welcome data', 'role': 'user'}
+2025-10-30 18:22:57 [INFO] [logger] ▶️ async get_movie() called
+2025-10-30 18:22:57 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x76125302a110>, 'request': <starlette.requests.Request object at 0x7612525dcc90>}
+2025-10-30 18:22:57 [ERROR] [logger] ❌ async get_movie() failed after 0.000s: module 'app.models.user' has no attribute 'Movies'
+2025-10-30 18:22:57 [DEBUG] [logger] Traceback (most recent call last):
+  File "/home/lt-515/python-induction-gt-batch/app/core/logger.py", line 74, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/core/security.py", line 118, in wrapper
+    return await func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/api/v1/user.py", line 33, in get_movie
+    movies = movie_show.show_movie()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/services/movie.py", line 13, in show_movie
+    movies = self.repo.get_all_movies()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lt-515/python-induction-gt-batch/app/repositories/movie_repository.py", line 26, in get_all_movies
+    return self.db.query(models.Movies).all()
+                         ^^^^^^^^^^^^^
+AttributeError: module 'app.models.user' has no attribute 'Movies'
+
+2025-10-30 18:24:26 [INFO] [logger] ▶️ async get_movie() called
+2025-10-30 18:24:26 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7656deee6410>, 'request': <starlette.requests.Request object at 0x7656defc2810>}
+2025-10-30 18:24:26 [INFO] [logger] ✅ async get_movie() completed in 0.026s
+2025-10-30 18:24:26 [DEBUG] [logger] Return Value: [{'id': 4, 'title': 'review of this movie will be deleted', 'description': 'string', 'genre': 'string', 'language': 'string', 'director': 'string', 'created_by': 19}, {'id': 6, 'title': 'Yashveer ki shaadi', 'description': 'bachpan ka pyar #rajasthani', 'genre': 'Thirller', 'language': 'Bhojpuri', 'director': 'adarsh', 'created_by': 19}]
+2025-10-30 19:37:27 [INFO] [logger] ▶️ user_verification() called
+2025-10-30 19:37:27 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7b82fdaf11d0>, 'user': LoginUser(email='admin@tudip.com', password='Satya@1234')}
+2025-10-30 19:37:27 [INFO] [logger] ✅ user_verification() completed in 0.098s
+2025-10-30 19:37:27 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOSIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NjE4NTEyNDd9.Y_7oZZAn3ut4D92fzZ3W9Y6m20fT0e6O-d5ZGaYrZxY', 'token_type': 'bearer'}
+2025-10-30 19:38:40 [INFO] [logger] ▶️ async update_user() called
+2025-10-30 19:38:40 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7b82fdaf0b10>, 'id': 2, 'update_data': UserUpdate(role='user', status='active'), 'request': <starlette.requests.Request object at 0x7b82fd1f8910>}
+2025-10-30 19:38:40 [INFO] [logger] ✅ async update_user() completed in 0.019s
+2025-10-30 19:38:40 [DEBUG] [logger] Return Value: {'message': 'User updated successfully', 'user': <app.models.user.User object at 0x7b82fd1fbed0>}
+2025-10-31 17:09:49 [INFO] [logger]  user_verification() called
+2025-10-31 17:09:49 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7b8846f17b10>, 'user': LoginUser(email='admin@tudip.com', password='Satya@1234')}
+2025-10-31 17:09:49 [INFO] [logger]  user_verification() completed in 0.056s
+2025-10-31 17:09:49 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOSIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NjE5Mjg3ODl9.-J2UJyJXGwhGPUIw2HvM-lIBP69b1i5Y98hBsioOm3g', 'token_type': 'bearer'}
+2025-10-31 17:10:15 [INFO] [logger]  async delete_movie() called
+2025-10-31 17:10:15 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7b8846f17b10>, 'movie_id': 6, 'request': <starlette.requests.Request object at 0x7b88465f8290>}
+2025-10-31 17:10:15 [INFO] [logger]  async delete_movie() completed in 0.017s
+2025-10-31 17:10:15 [DEBUG] [logger] Return Value: {'message': "Movie 'Yashveer ki shaadi' deleted successfully", 'id': 6}
+2025-10-31 18:22:19 [INFO] [logger]  async update_user() called
+2025-10-31 18:22:19 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7bcb8c20f990>, 'id': 31, 'update_data': UserUpdate(role=<RoleEnum.admin: 'admin'>, status=<StatusEnum.active: 'active'>), 'request': <starlette.requests.Request object at 0x7bcb8b5bd990>}
+2025-10-31 18:22:19 [INFO] [logger]  async update_user() completed in 0.021s
+2025-10-31 18:22:19 [DEBUG] [logger] Return Value: {'message': 'User updated successfully', 'user': <app.models.user.User object at 0x7bcb8b5c78d0>}
+2025-10-31 18:22:40 [INFO] [logger]  user_verification() called
+2025-10-31 18:22:40 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7bcb8b5bdf50>, 'user': LoginUser(email='data', password='Satya@1234')}
+2025-10-31 18:22:40 [INFO] [logger]  user_verification() completed in 0.033s
+2025-10-31 18:22:40 [DEBUG] [logger] Return Value: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMSIsInVzZXJuYW1lIjoiZGF0YSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2MTkzMzE2MH0.oT3wztXKos7hEUAhThCSGuOYWeCJweyIqlpJZ3BjFGw', 'token_type': 'bearer'}
+2025-10-31 18:23:13 [INFO] [logger]  async add_movie() called
+2025-10-31 18:23:13 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7bcb8b5ea6d0>, 'movie': MovieIN(title='string', description='string', genre='string', language='string', director='string'), 'request': <starlette.requests.Request object at 0x7bcb8b5f0150>}
+2025-10-31 18:23:13 [INFO] [logger]  async add_movie() completed in 0.012s
+2025-10-31 18:23:13 [DEBUG] [logger] Return Value: <app.models.movie.Movies object at 0x7bcb8b5f0e10>
+2025-10-31 18:29:47 [INFO] [logger]  async add_movie() called
+2025-10-31 18:29:47 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x758405924390>, 'movie': MovieIN(title='vfhvbj', description='string', genre='string', language='string', director='string'), 'request': <starlette.requests.Request object at 0x7584050198d0>}
+2025-10-31 18:29:47 [INFO] [logger]  async add_movie() completed in 0.039s
+2025-10-31 18:29:47 [DEBUG] [logger] Return Value: <app.models.movie.Movies object at 0x758405a59290>
+2025-10-31 19:21:25 [INFO] [logger]  async approve_movie_by_admin() called
+2025-10-31 19:21:25 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x78bfeb96ecd0>, 'id': 7, 'request': <starlette.requests.Request object at 0x78bfeb943410>}
+2025-10-31 19:21:25 [INFO] [logger]  async approve_movie_by_admin() completed in 0.097s
+2025-10-31 19:21:25 [DEBUG] [logger] Return Value: {'message': "Movie '7' Approved", 'id': 7}
+2025-10-31 19:50:46 [INFO] [logger]  async add_movie() called
+2025-10-31 19:50:46 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7a2638b19390>, 'movie': MovieIN(title='stringhgfdvjashckzsncjbvbhvvvvvvvvhsbvcxhsvcgvsghcvgscxgvshcsfbccccccccccccvbbbbbbbbbbbbbbthggggggjnbvfhgcv bnghfvdcxvbnm b', description='string', genre='string', language='string', director='string'), 'request': <starlette.requests.Request object at 0x7a2638e67990>}
+2025-10-31 19:50:46 [INFO] [logger]  async add_movie() completed in 0.069s
+2025-10-31 19:50:46 [DEBUG] [logger] Return Value: <app.models.movie.Movies object at 0x7a2638cb13d0>
+2025-10-31 19:51:00 [INFO] [logger]  async add_movie() called
+2025-10-31 19:51:00 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x7a2638bee010>, 'movie': MovieIN(title='stringhgfdvjashckzsncjbvbhvvvvvvvvhsbvcxhsvcgvsghcvgscxgvshcsfbccccccccccccvbbbbbbbbbbbbbbthggggggjnbvfhgcv bnghfvdcxvbnm hfhyjknkj,vgvchgvjhvhgjcgcjhbvhjvghcvhvjvcgchbjbjcxthfjhbjm jnbvhjgkhbb', description='string', genre='string', language='string', director='string'), 'request': <starlette.requests.Request object at 0x7a2638bd9790>}
+2025-10-31 19:51:00 [INFO] [logger]  async add_movie() completed in 0.028s
+2025-10-31 19:51:00 [DEBUG] [logger] Return Value: <app.models.movie.Movies object at 0x7a263820bed0>
+2025-10-31 19:51:24 [INFO] [logger]  async add_movie() called
+2025-10-31 19:51:24 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x72988b3b7b10>, 'movie': MovieIN(title='stringhgfdvjashckzsncjbvbhvvvvvvvvhsbvcxnnhsvcgvsghcvgscxgvshcsfbccccccccccccvbbbbbbbbbbbbbbthggggggjnbvfhgcv bnghfvdcxvbnm hfhyjknkj,vgvchgvjhvhgjcgcjhbvhjvghcvhvjvcgchbjbjcxthfjhbjm jnbvhjgkhbb', description='string', genre='string', language='string', director='string'), 'request': <starlette.requests.Request object at 0x72988b406410>}
+2025-10-31 19:51:24 [INFO] [logger]  async add_movie() completed in 0.094s
+2025-10-31 19:51:24 [DEBUG] [logger] Return Value: <app.models.movie.Movies object at 0x72988b275f50>
+2025-10-31 19:52:35 [INFO] [logger]  async add_movie() called
+2025-10-31 19:52:35 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x77810bfda3d0>, 'movie': MovieIN(title='stringhgfdvjashckzsncjbvbhvvvvvvvvhsbvcxnnhsvcgvsghcvgscxgvshcsfbccccccccccccvbbbbbbbbbbbbbbthggggggjnbvfhgcv bnghfvdcxvbnm hfhyjknkj,vgvchgvjhvhgjcgcjhbvhjvghcvhvjvcgchbjbjcxthfjhbjm jnbvh2gjgkhbb', description='string', genre='string', language='string', director='string'), 'request': <starlette.requests.Request object at 0x77810bfc92d0>}
+2025-10-31 19:52:35 [INFO] [logger]  async add_movie() completed in 0.070s
+2025-10-31 19:52:35 [DEBUG] [logger] Return Value: <app.models.movie.Movies object at 0x77810c11dad0>
+2025-10-31 19:53:25 [INFO] [logger]  async add_movie() called
+2025-10-31 19:53:25 [DEBUG] [logger] Arguments: args=(), kwargs={'db': <sqlalchemy.orm.session.Session object at 0x74ad2a81e210>, 'movie': MovieIN(title='string', description='string', genre='string', language='string', director='string'), 'request': <starlette.requests.Request object at 0x74ad2a86ac90>}
+2025-10-31 19:53:25 [INFO] [logger]  async add_movie() completed in 0.060s
+2025-10-31 19:53:25 [DEBUG] [logger] Return Value: <app.models.movie.Movies object at 0x74ad2a81c810>
